@@ -17,6 +17,7 @@
             DbType.Int32 => SqlDbType.Int,
             DbType.Int64 => SqlDbType.BigInt,
             DbType.Object => SqlDbType.Variant,
+            DbType.Single => SqlDbType.Real,
             DbType.String => SqlDbType.NVarChar,
             DbType.Time => SqlDbType.Time,
             DbType.AnsiStringFixedLength => SqlDbType.Char,

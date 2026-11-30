@@ -1,0 +1,16 @@
+﻿{
+  target: null,
+  sql: {
+    Text:
+select Value
+from   MyTable
+where  Value = @param,
+    Parameters: {
+      param: {
+        Value: null,
+        DbType: Int32
+      }
+    },
+    HasTransaction: false
+  }
+}

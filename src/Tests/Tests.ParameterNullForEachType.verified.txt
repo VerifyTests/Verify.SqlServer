@@ -1,0 +1,136 @@
+﻿{
+  BigInt: {
+    Value: null,
+    DbType: Int64
+  },
+  Binary: {
+    Value: null,
+    DbType: Binary
+  },
+  Bit: {
+    Value: null,
+    DbType: Boolean
+  },
+  Char: {
+    Value: null,
+    DbType: AnsiStringFixedLength
+  },
+  DateTime: {
+    Value: null,
+    DbType: DateTime
+  },
+  Decimal: {
+    Value: null,
+    DbType: Decimal
+  },
+  Float: {
+    Value: null,
+    DbType: Double
+  },
+  Image: {
+    Value: null,
+    DbType: Binary,
+    SqlDbType: Image
+  },
+  Int: {
+    Value: null,
+    DbType: Int32
+  },
+  Money: {
+    Value: null,
+    DbType: Currency
+  },
+  NChar: {
+    Value: null,
+    DbType: StringFixedLength
+  },
+  NText: {
+    Value: null,
+    SqlDbType: NText
+  },
+  NVarChar: null,
+  Real: {
+    Value: null,
+    DbType: Single
+  },
+  UniqueIdentifier: {
+    Value: null,
+    DbType: Guid
+  },
+  SmallDateTime: {
+    Value: null,
+    DbType: DateTime,
+    SqlDbType: SmallDateTime
+  },
+  SmallInt: {
+    Value: null,
+    DbType: Int16
+  },
+  SmallMoney: {
+    Value: null,
+    DbType: Currency,
+    SqlDbType: SmallMoney
+  },
+  Text: {
+    Value: null,
+    DbType: AnsiString,
+    SqlDbType: Text
+  },
+  Timestamp: {
+    Value: null,
+    DbType: Binary,
+    SqlDbType: Timestamp
+  },
+  TinyInt: {
+    Value: null,
+    DbType: Byte
+  },
+  VarBinary: {
+    Value: null,
+    DbType: Binary,
+    SqlDbType: VarBinary
+  },
+  VarChar: {
+    Value: null,
+    DbType: AnsiString
+  },
+  Variant: {
+    Value: null,
+    DbType: Object
+  },
+  Xml: {
+    Value: null,
+    DbType: Xml
+  },
+  Udt: {
+    Value: null,
+    DbType: Object,
+    SqlDbType: Udt
+  },
+  Structured: {
+    Value: null,
+    DbType: Object,
+    SqlDbType: Structured
+  },
+  Date: {
+    Value: null,
+    DbType: Date
+  },
+  Time: {
+    Value: null,
+    DbType: Time
+  },
+  DateTime2: {
+    Value: null,
+    DbType: DateTime2
+  },
+  DateTimeOffset: {
+    Value: null,
+    DbType: DateTimeOffset
+  },
+  Json: {
+    Value: null,
+    SqlDbType: Json
+  },
+  Vector: null
+}

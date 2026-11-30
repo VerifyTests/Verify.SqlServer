@@ -1,0 +1,20 @@
+﻿{
+  target: {
+    param: {
+      Value: null,
+      DbType: Int32,
+      Direction: Output
+    }
+  },
+  sql: {
+    Text: set @param = null,
+    Parameters: {
+      param: {
+        Value: null,
+        DbType: Int32,
+        Direction: Output
+      }
+    },
+    HasTransaction: false
+  }
+}

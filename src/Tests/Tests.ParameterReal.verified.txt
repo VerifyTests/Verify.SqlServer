@@ -1,0 +1,5 @@
+﻿{
+  Name: name,
+  Value: 5,
+  DbType: Single
+}
