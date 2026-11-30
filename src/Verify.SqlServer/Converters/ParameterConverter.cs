@@ -16,11 +16,10 @@
         {
             writer.WriteMember(parameter, parameter.ParameterName, "Name");
         }
-        writer.WriteMember(parameter, parameter.Value, "Value");
+        writer.WriteMember(parameter, GetValue(parameter), "Value");
 
         var (tempDbType, tempSqlDbType, tempSqlValue) = InferExpectedProperties(parameter);
-        if (parameter.SqlValue != parameter.Value &&
-            !Equals(parameter.SqlValue, tempSqlValue))
+        if (!IsExpectedSqlValue(parameter, tempSqlValue))
         {
             writer.WriteMember(parameter, parameter.SqlValue, "SqlValue");
         }
@@ -127,8 +126,7 @@
     internal static bool IsOnlyValue(SqlParameter parameter)
     {
         var (tempDbType, tempSqlDbType, tempSqlValue) = InferExpectedProperties(parameter);
-        return (parameter.SqlValue == parameter.Value ||
-                Equals(parameter.SqlValue, tempSqlValue)) &&
+        return IsExpectedSqlValue(parameter, tempSqlValue) &&
                tempDbType == parameter.DbType &&
                (tempSqlDbType == parameter.SqlDbType ||
                 parameter.SqlDbType == parameter.DbType.ToSqlDbType()) &&
@@ -154,14 +152,42 @@
                };
     }
 
+    /// <summary>
+    /// The value, with the null of a SqlTypes type, such as SqlInt32.Null, replaced by DBNull. Most
+    /// members of a SqlTypes type, including Value, throw when it is null, so it can not be serialized.
+    /// </summary>
+    internal static object? GetValue(SqlParameter parameter)
+    {
+        var value = parameter.Value;
+        if (IsSqlNull(value))
+        {
+            return DBNull.Value;
+        }
+
+        return value;
+    }
+
+    static bool IsSqlNull(object? value) =>
+        value is INullable { IsNull: true };
+
+    // A null SqlValue can not be serialized, and is always expected, since Value is also null
+    static bool IsExpectedSqlValue(SqlParameter parameter, object? expected)
+    {
+        var sqlValue = parameter.SqlValue;
+        return IsSqlNull(sqlValue) ||
+               sqlValue == parameter.Value ||
+               Equals(sqlValue, expected);
+    }
+
     static (DbType? dbType, SqlDbType? sqlDbType, object? sqlValue) InferExpectedProperties(SqlParameter parameter)
     {
-        if (parameter.Value == null)
+        var value = GetValue(parameter);
+        if (value == null)
         {
             return (null, null, null);
         }
 
-        var temp = new SqlParameter("temp", parameter.Value);
+        var temp = new SqlParameter("temp", value);
         return (temp.DbType, temp.SqlDbType, temp.SqlValue);
     }
 }

@@ -645,6 +645,113 @@ public class Tests
         return Verify(parameters);
     }
 
+    [Test]
+    public Task ParameterNull()
+    {
+        var parameter = new SqlParameter("name", SqlDbType.Int)
+        {
+            Value = DBNull.Value
+        };
+        return Verify(parameter);
+    }
+
+    [Test]
+    public Task ParameterNullForEachType()
+    {
+        var parameters = new SqlCommand().Parameters;
+        foreach (var type in Enum.GetValues<SqlDbType>())
+        {
+            parameters.Add(
+                new(type.ToString(), type)
+                {
+                    Value = DBNull.Value
+                });
+        }
+
+        return Verify(parameters);
+    }
+
+    [Test]
+    public Task ParameterSqlNull()
+    {
+        var parameter = new SqlParameter("name", SqlInt32.Null);
+        return Verify(parameter);
+    }
+
+    [Test]
+    public Task ParameterSqlNullForEachType()
+    {
+        INullable[] values =
+        [
+            SqlBinary.Null,
+            SqlBoolean.Null,
+            SqlByte.Null,
+            SqlBytes.Null,
+            SqlChars.Null,
+            SqlDateTime.Null,
+            SqlDecimal.Null,
+            SqlDouble.Null,
+            SqlGuid.Null,
+            SqlInt16.Null,
+            SqlInt32.Null,
+            SqlInt64.Null,
+            SqlMoney.Null,
+            SqlSingle.Null,
+            SqlString.Null,
+            SqlXml.Null
+        ];
+        var parameters = new SqlCommand().Parameters;
+        foreach (var value in values)
+        {
+            parameters.AddWithValue(value.GetType().Name, value);
+        }
+
+        return Verify(parameters);
+    }
+
+    [Test]
+    public Task ParameterReal()
+    {
+        var parameter = new SqlParameter("name", SqlDbType.Real)
+        {
+            Value = 5
+        };
+        return Verify(parameter);
+    }
+
+    [Test]
+    public async Task RecordingWithNullParameter()
+    {
+        await using var database = await sqlInstance.Build();
+        var connectionString = database.ConnectionString;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync();
+        Recording.Start();
+        await using var command = connection.CreateCommand();
+        command.Parameters.Add("param", SqlDbType.Int).Value = DBNull.Value;
+        command.CommandText = "select Value from MyTable where Value = @param";
+        var value = await command.ExecuteScalarAsync();
+        await Verify(value);
+    }
+
+    // The server sets the value of an output parameter, so it is null without having been set to it
+    [Test]
+    public async Task RecordingWithNullOutputParameter()
+    {
+        await using var database = await sqlInstance.Build();
+        var connectionString = database.ConnectionString;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync();
+        Recording.Start();
+        await using var command = connection.CreateCommand();
+        command.Parameters.Add("param", SqlDbType.Int).Direction = ParameterDirection.Output;
+        command.CommandText = "set @param = null";
+        await command.ExecuteNonQueryAsync();
+        await Verify(command.Parameters);
+    }
+
     static SqlParameter BuildFullParameter() =>
         new("name", SqlDbType.DateTime)
         {

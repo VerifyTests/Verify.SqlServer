@@ -12,7 +12,7 @@ class ParameterCollectionConverter :
             object? value;
             if (ParameterConverter.IsOnlyValue(parameter))
             {
-                value = parameter.Value;
+                value = ParameterConverter.GetValue(parameter);
             }
             else
             {

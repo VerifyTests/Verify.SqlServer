@@ -1,0 +1,62 @@
+﻿{
+  SqlBinary: {
+    Value: null,
+    DbType: Binary,
+    SqlDbType: VarBinary
+  },
+  SqlBoolean: {
+    Value: null,
+    DbType: Boolean
+  },
+  SqlByte: {
+    Value: null,
+    DbType: Byte
+  },
+  SqlBytes: {
+    Value: null,
+    DbType: Binary,
+    SqlDbType: VarBinary
+  },
+  SqlChars: null,
+  SqlDateTime: {
+    Value: null,
+    DbType: DateTime
+  },
+  SqlDecimal: {
+    Value: null,
+    DbType: Decimal
+  },
+  SqlDouble: {
+    Value: null,
+    DbType: Double
+  },
+  SqlGuid: {
+    Value: null,
+    DbType: Guid
+  },
+  SqlInt16: {
+    Value: null,
+    DbType: Int16
+  },
+  SqlInt32: {
+    Value: null,
+    DbType: Int32
+  },
+  SqlInt64: {
+    Value: null,
+    DbType: Int64
+  },
+  SqlMoney: {
+    Value: null,
+    DbType: Currency
+  },
+  SqlSingle: {
+    Value: null,
+    DbType: Single
+  },
+  SqlString: null,
+  SqlXml: {
+    Value: null,
+    DbType: Xml
+  }
+}
