@@ -16,6 +16,8 @@
     <PackageVersion Include="TUnit" Version="1.91.0" />
     <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Verify" Version="33.9.0" />
     <PackageVersion Include="Verify.TUnit" Version="33.9.0" />
     <PackageVersion Include="Argon" Version="0.38.2" />
