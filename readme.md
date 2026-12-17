@@ -218,7 +218,7 @@ A rendered png may not be pixel identical across machines, so compare using [ssi
 ```cs
 VerifierSettings.UseSsimForPng();
 ```
-<sup><a href='/src/Tests/ModuleInit.cs#L14-L18' title='Snippet source file'>snippet source</a> | <a href='#snippet-UseSsimForPng' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/ModuleInit.cs#L16-L20' title='Snippet source file'>snippet source</a> | <a href='#snippet-UseSsimForPng' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The svg and png are rendered by [Naiad](https://github.com/Papyrine/Naiad). Its build check requires a sponsorship, or exemption, property to be set in the consuming project. The build error lists the options.

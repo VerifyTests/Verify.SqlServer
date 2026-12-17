@@ -11,6 +11,8 @@
     [ModuleInitializer]
     public static void InitOther()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
+
         #region UseSsimForPng
 
         VerifierSettings.UseSsimForPng();

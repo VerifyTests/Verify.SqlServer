@@ -7,4 +7,8 @@ public static class ModuleInit
         VerifySqlServer.Initialize(recordCommands: false);
 
     #endregion
+
+    [ModuleInitializer]
+    public static void InitOther() =>
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
 }
